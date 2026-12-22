@@ -1,133 +1,503 @@
-/* ==================================
-   ANIMATIONS CYBERSÉCURITÉ
-   ================================== */
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#020617">
+<meta name="description" content="Portfolio d'Ounissa Nezla, ingénieure systèmes, réseaux et cybersécurité.">
+<title>Ounissa Nezla | Systèmes, Réseaux & Cybersécurité</title>
+<style>
+:root{
+  --bg:#020617;--card:#07111f;--green:#00ff88;
+  --blue:#38bdf8;--text:#e2e8f0;--muted:#94a3b8;
+  --border:#15364a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 "Segoe UI",Arial,sans-serif;overflow-x:hidden}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--green);outline-offset:4px}
+nav{
+  position:sticky;top:0;z-index:100;display:flex;justify-content:center;
+  flex-wrap:wrap;gap:22px;padding:15px;background:#020617f5;
+  border-bottom:1px solid var(--green);box-shadow:0 0 15px #00ff8820
+}
+nav a{font:14px monospace;text-decoration:none;color:var(--muted);transition:.25s}
+nav a:hover,nav a.active{color:var(--green);text-shadow:0 0 12px var(--green)}
+header{
+  padding:85px 20px 75px;text-align:center;
+  background:radial-gradient(circle at 20% 20%,#00ff8815,transparent 35%),
+  radial-gradient(circle at 80% 20%,#0099ff18,transparent 35%),var(--bg)
+}
+.load{color:var(--green);font-family:monospace}
+h1{font-size:clamp(38px,8vw,70px);line-height:1.2;letter-spacing:3px;color:var(--green);animation:neon 2.5s infinite alternate}
+header h2{font-size:clamp(18px,3vw,26px);color:var(--blue)}
+.subtitle{max-width:850px;margin:15px auto 30px;color:var(--muted)}
+.buttons{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.btn{
+  padding:11px 20px;border:1px solid var(--green);border-radius:5px;
+  color:var(--green);text-decoration:none;font:bold 14px monospace;
+  transition:.3s
+}
+.btn:hover{background:var(--green);color:var(--bg);box-shadow:0 0 22px #00ff8888;transform:translateY(-3px)}
+section{max-width:1150px;margin:auto;padding:60px 20px;scroll-margin-top:110px}
+.title{font:35px monospace;color:var(--blue);margin:0 0 30px;overflow-wrap:anywhere}
+.title:before{content:"root@ounissa:~$ ";color:var(--green);font-size:.65em}
+.title:after{content:"_";color:var(--green);animation:blink 1s steps(1) infinite}
+.terminal,.card{
+  background:var(--card);border:1px solid var(--border);
+  border-left:3px solid var(--green);border-radius:8px;
+  padding:25px;box-shadow:0 0 25px #00ff8810
+}
+.terminal p{margin:0 0 15px}
+.green{color:var(--green)}.blue{color:var(--blue)}
+.command{font-family:monospace;overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:15px;margin-top:20px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:20px;text-align:center;transition:.3s}
+.stat:hover{border-color:var(--green);box-shadow:0 0 20px #00ff8833}
+.stat h3{color:var(--green);font-size:24px;margin:0}
+.stat p{color:var(--muted);margin:5px 0}
+.category{color:var(--green);font-family:monospace;margin:30px 0 15px}
+.skills{display:flex;flex-wrap:wrap;gap:10px}
+.skills span{
+  padding:9px 14px;background:#081525;border:1px solid #1d4f63;
+  border-radius:5px;color:#7dd3fc;font:13px monospace;transition:.25s
+}
+.skills span:hover{color:var(--green);border-color:var(--green);transform:translateY(-3px);box-shadow:0 0 12px #00ff8844}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.project{
+  background:var(--card);border:1px solid var(--border);border-top:3px solid var(--blue);
+  padding:25px;border-radius:8px;transition:.35s
+}
+.project:hover{transform:translateY(-8px) scale(1.015);border-color:var(--green);box-shadow:0 0 30px #00ff8840}
+.project h3{color:var(--green);font:19px monospace;margin:0 0 12px}
+.project p{color:#cbd5e1}
+.tech{border-top:1px solid var(--border);padding-top:12px;color:var(--blue);font:12px/1.7 monospace}
+.timeline{border-left:2px solid var(--green);padding-left:28px}
+.exp{position:relative;background:var(--card);border:1px solid var(--border);padding:25px;border-radius:8px;margin-bottom:30px}
+.exp:before{content:"";position:absolute;left:-36px;top:25px;width:13px;height:13px;background:var(--green);border-radius:50%;box-shadow:0 0 15px var(--green)}
+.exp h3{color:var(--blue);margin:0}
+.date{color:var(--green);font-family:monospace}
+.exp li{margin-bottom:9px}
+.card h3{color:var(--green)}
+.formation-item+ .formation-item{margin-top:28px}
+.contact-info{margin:22px 0;overflow-wrap:anywhere}
+.contact-info a{color:var(--blue)}
+footer{padding:30px;text-align:center;background:#000;border-top:1px solid var(--border);color:var(--muted);font:13px/1.8 monospace}
+footer span{color:var(--green)}
 
-/* Apparition des sections */
-section {
-    opacity: 1;
+/* ANIMATIONS PERMANENTES */
+@keyframes neon{
+  from{text-shadow:0 0 8px #00ff88,0 0 18px #00ff8855}
+  to{text-shadow:0 0 18px #00ff88,0 0 40px #00ff88,0 0 65px #00ff8866}
+}
+@keyframes blink{50%{opacity:0}}
+.reveal-ready{opacity:0;transform:translateY(38px);transition:opacity .8s,transform .8s}
+.reveal-ready.visible{opacity:1;transform:none}
+
+/* FOND CYBER */
+#cyber-grid{
+  position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.13;
+  background-image:linear-gradient(#00ff881c 1px,transparent 1px),
+  linear-gradient(90deg,#00ff881c 1px,transparent 1px);
+  background-size:45px 45px;
+  animation:gridMove 16s linear infinite
+}
+@keyframes gridMove{to{background-position:0 90px,90px 0}}
+
+/* COUCHE DE TRANSITION */
+#fx{
+  position:fixed;inset:0;z-index:9999;pointer-events:none;
+  visibility:hidden;overflow:hidden;background:transparent
+}
+#fx.on{visibility:visible}
+#fx .piece{
+  position:absolute;background:#07111f;
+  border:1px solid #00ff8855;
+  box-shadow:inset 0 0 22px #00ff8814;
+  opacity:0
 }
 
-section.reveal-ready {
-    opacity: 0;
-    transform: translateY(45px);
-    transition:
-        opacity .8s ease,
-        transform .8s ease;
+/* VERRE BRISÉ : fragments polygonaux */
+#fx.shatter-in .piece{
+  animation:glassIn .55s cubic-bezier(.2,.8,.2,1) forwards
+}
+#fx.shatter-out .piece{
+  animation:glassOut .75s cubic-bezier(.4,0,.8,1) forwards
+}
+@keyframes glassIn{
+  from{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(.5)}
+  to{opacity:1;transform:translate(0,0) rotate(0) scale(1.04)}
+}
+@keyframes glassOut{
+  from{opacity:1;transform:translate(0,0) rotate(0) scale(1.04)}
+  to{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(.45)}
 }
 
-section.reveal-ready.visible {
-    opacity: 1;
-    transform: translateY(0);
+/* GLITCH HACKER */
+#fx.glitch-in,#fx.glitch-out{
+  background:repeating-linear-gradient(0deg,#020617 0 12px,#061c25 12px 16px,#020617 16px 25px);
+}
+#fx.glitch-in{animation:glitchCover .48s steps(8,end) both}
+#fx.glitch-out{animation:glitchReveal .55s steps(8,end) both}
+#fx.glitch-in:after,#fx.glitch-out:after{
+  content:"SYSTEM // ACCESS GRANTED";
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  color:var(--green);font:bold clamp(18px,4vw,42px) monospace;
+  text-align:center;text-shadow:3px 0 #f43f5e,-3px 0 #38bdf8;
+  animation:glitchText .12s steps(2) infinite
+}
+@keyframes glitchCover{
+  0%{clip-path:inset(100% 0 0 0);transform:translateX(0)}
+  40%{clip-path:inset(25% 0 0 0);transform:translateX(12px)}
+  70%{clip-path:inset(8% 0 0 0);transform:translateX(-8px)}
+  100%{clip-path:inset(0);transform:translateX(0)}
+}
+@keyframes glitchReveal{
+  0%{clip-path:inset(0)}
+  50%{clip-path:inset(0 0 45% 0);transform:translateX(12px)}
+  100%{clip-path:inset(0 0 100% 0);transform:translateX(0)}
+}
+@keyframes glitchText{
+  0%{text-shadow:4px 0 #f43f5e,-4px 0 #38bdf8}
+  50%{text-shadow:-5px 0 #f43f5e,5px 0 #38bdf8}
 }
 
-/* Nom lumineux */
-header h1 {
-    animation: neonPulse 3s ease-in-out infinite alternate;
+/* BALAYAGE TERMINAL */
+#fx.scan-in,#fx.scan-out{
+  background:#020617;
 }
+#fx.scan-in{animation:scanCover .48s ease forwards}
+#fx.scan-out{animation:scanReveal .55s ease forwards}
+#fx.scan-in:after,#fx.scan-out:after{
+  content:"LOADING EXPERIENCE.LOG...";
+  position:absolute;top:48%;left:0;width:100%;text-align:center;
+  color:var(--green);font:bold clamp(16px,3vw,30px) monospace;
+  text-shadow:0 0 20px var(--green)
+}
+@keyframes scanCover{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes scanReveal{from{clip-path:inset(0)}to{clip-path:inset(0 0 0 100%)}}
 
-@keyframes neonPulse {
-    from {
-        text-shadow:
-            0 0 8px #00ff88,
-            0 0 18px #00ff8855;
+/* MOBILE ET ACCESSIBILITÉ */
+@media(max-width:600px){
+  nav{gap:11px;font-size:12px;padding:12px}
+  nav a{font-size:12px}
+  header{padding:55px 15px}
+  section{padding:45px 17px;scroll-margin-top:145px}
+  .title{font-size:25px}
+  .title:before{display:block;margin-bottom:5px}
+  .terminal,.card,.project,.exp{padding:19px}
+  .timeline{padding-left:20px}
+  .exp:before{left:-28px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{animation:none!important;transition:none!important}
+  .reveal-ready{opacity:1;transform:none}
+  #fx{display:none}
+}
+</style>
+</head>
+<body>
+<div id="cyber-grid" aria-hidden="true"></div>
+<div id="fx" aria-hidden="true"></div>
+
+<nav aria-label="Navigation principale">
+<a href="#about">whoami</a>
+<a href="#skills">compétences</a>
+<a href="#projects">projets</a>
+<a href="#experience">expérience</a>
+<a href="#formation">formation</a>
+<a href="#contact">contact</a>
+</nav>
+
+<header>
+<p class="load">&gt; Initialisation du portfolio cybersécurité...</p>
+<h1>OUNISSA NEZLA</h1>
+<h2>Ingénieure Systèmes, Réseaux &amp; Cybersécurité</h2>
+<p class="subtitle">Administration des infrastructures IT | Sécurité réseau | Microsoft 365 | Active Directory | FortiGate</p>
+<div class="buttons">
+<a href="#about" class="btn">&gt; WHOAMI</a>
+<a href="#projects" class="btn">&gt; PROJETS</a>
+<a href="#contact" class="btn">&gt; CONTACT</a>
+<a href="cv-ounissa-nezla.pdf" target="_blank" rel="noopener noreferrer" class="btn">&gt; CONSULTER_CV</a>
+</div>
+</header>
+
+<main>
+<section id="about">
+<h2 class="title">whoami</h2>
+<div class="terminal">
+<p class="command"><span class="green">ounissa@cybersec:~$</span> <span class="blue">whoami</span></p>
+<p>Ounissa Nezla</p>
+<p>Ingénieure systèmes, réseaux et cybersécurité</p>
+<br>
+<p class="command"><span class="green">ounissa@cybersec:~$</span> <span class="blue">cat profile.txt</span></p>
+<br>
+<p>Ingénieure en systèmes, réseaux et cybersécurité, je possède une expérience en administration d'infrastructures informatiques, support technique et sécurisation des environnements IT.</p>
+<p>J'interviens sur des environnements Windows Server, Active Directory, Microsoft 365 et FortiGate, avec des compétences en diagnostic d'incidents, gestion des accès, déploiement et supervision des infrastructures.</p>
+<p>Mon objectif est de contribuer à la fiabilité, à la performance et à la sécurité des systèmes d'information.</p>
+</div>
+<div class="stats">
+<div class="stat"><h3>2+ ans</h3><p>Expérience informatique</p></div>
+<div class="stat"><h3>N1 / N2 / N3</h3><p>Support technique</p></div>
+<div class="stat"><h3>Systèmes &amp; Réseaux</h3><p>Administration IT</p></div>
+<div class="stat"><h3>Cybersécurité</h3><p>Sécurité des infrastructures</p></div>
+</div>
+</section>
+
+<section id="skills">
+<h2 class="title">competences --list</h2>
+<h3 class="category">[ SYSTÈMES &amp; VIRTUALISATION ]</h3>
+<div class="skills">
+<span>Windows Server</span><span>Windows 10 / 11</span><span>Active Directory</span><span>Group Policy (GPO)</span><span>DNS</span><span>DHCP</span><span>Hyper-V</span><span>VMware</span><span>PowerShell</span><span>Serveurs de fichiers</span><span>Serveurs d'impression</span>
+</div>
+<h3 class="category">[ RÉSEAUX &amp; INFRASTRUCTURES ]</h3>
+<div class="skills">
+<span>Cisco</span><span>TCP/IP</span><span>LAN / WAN</span><span>VLAN</span><span>Routage</span><span>Commutation</span><span>NAT</span><span>Wi-Fi</span><span>VPN / IPsec</span><span>Diagnostic réseau</span><span>Netgear</span>
+</div>
+<h3 class="category">[ CYBERSÉCURITÉ ]</h3>
+<div class="skills">
+<span>FortiGate</span><span>Règles de pare-feu</span><span>Filtrage Web</span><span>ACL</span><span>Analyse du trafic réseau</span><span>Analyse des journaux</span><span>Analyse des incidents de sécurité</span><span>Durcissement des systèmes</span><span>Kaspersky Security Center</span><span>Sécurité des endpoints</span><span>Audit informatique</span><span>NIS2</span>
+</div>
+<h3 class="category">[ MICROSOFT 365 &amp; CLOUD ]</h3>
+<div class="skills">
+<span>Microsoft 365</span><span>Exchange Online</span><span>SharePoint</span><span>OneDrive</span><span>Microsoft Teams</span><span>SMTP</span><span>SPF</span><span>DKIM</span><span>Mail Flow</span>
+</div>
+<h3 class="category">[ SUPPORT &amp; SUPERVISION IT ]</h3>
+<div class="skills">
+<span>Support N1 / N2 / N3</span><span>Atera RMM</span><span>Acronis</span><span>Assistance à distance</span><span>Déploiement logiciel</span><span>Maintenance matérielle</span><span>Gestion des incidents</span><span>Documentation technique</span><span>Supervision du parc informatique</span><span>NAS et stockage réseau</span>
+</div>
+</section>
+
+<section id="projects">
+<h2 class="title">projects --show</h2>
+<div class="grid">
+<article class="project">
+<h3>01. Sécurité réseau &amp; FortiGate</h3>
+<p>Configuration et analyse de pare-feu FortiGate, gestion des règles de filtrage, NAT et VPN, contrôle des accès Internet et diagnostic des flux réseau.</p>
+<div class="tech">FortiGate • Firewall • NAT • VPN • IPsec</div>
+</article>
+<article class="project">
+<h3>02. Administration Active Directory &amp; GPO</h3>
+<p>Gestion des comptes utilisateurs, groupes, droits d'accès et unités d'organisation. Création et application de stratégies GPO pour standardiser les configurations et déployer des paramètres sur les postes Windows.</p>
+<div class="tech">Windows Server • Active Directory • GPO</div>
+</article>
+<article class="project">
+<h3>03. Administration Microsoft 365</h3>
+<p>Gestion des comptes, licences et services Microsoft 365. Administration de la messagerie Exchange Online et accompagnement des utilisateurs sur SharePoint, OneDrive et les outils collaboratifs.</p>
+<div class="tech">Microsoft 365 • Exchange • SharePoint • OneDrive</div>
+</article>
+<article class="project">
+<h3>04. Infrastructure réseau &amp; Wi-Fi</h3>
+<p>Participation à l'installation du câblage réseau, au déploiement et à la configuration de bornes Wi-Fi Netgear et Fortinet. Diagnostic des infrastructures LAN, VLAN, DHCP, DNS et de la connectivité réseau.</p>
+<div class="tech">LAN • VLAN • Wi-Fi • Netgear • Fortinet</div>
+</article>
+<article class="project">
+<h3>05. Supervision &amp; déploiement IT</h3>
+<p>Administration et supervision d'un parc informatique avec Atera. Analyse des alertes, génération de rapports préventifs, assistance à distance et déploiement de logiciels, scripts et configurations.</p>
+<div class="tech">Atera • RMM • Scripts • Déploiement</div>
+</article>
+<article class="project">
+<h3>06. Migration &amp; audit d'infrastructures</h3>
+<p>Participation à des migrations de serveurs et d'applications métiers, ainsi qu'à des audits techniques et de cybersécurité. Analyse des configurations, des sauvegardes, des accès et des dispositifs de protection.</p>
+<div class="tech">Migration • Audit IT • Sauvegardes • Sécurité</div>
+</article>
+</div>
+</section>
+
+<section id="experience">
+<h2 class="title">experience.log</h2>
+<div class="timeline">
+<article class="exp">
+<h3>Technicienne Informatique • WEOCEO</h3>
+<p class="date">2025 → 2026</p>
+<ul>
+<li>Support technique N1, N2 et N3 : diagnostic et résolution d'incidents systèmes, réseaux et matériels.</li>
+<li>Administration des environnements Microsoft 365, Exchange Online, SharePoint et OneDrive.</li>
+<li>Supervision du parc informatique avec Atera : suivi des équipements, analyse des alertes et rapports préventifs.</li>
+<li>Assistance à distance et déploiement de logiciels, scripts et configurations sur les postes utilisateurs.</li>
+<li>Administration et diagnostic FortiGate : analyse des règles de pare-feu, des flux réseau et des accès Internet.</li>
+<li>Gestion de la sécurité des postes avec Kaspersky Security Center.</li>
+<li>Gestion des sauvegardes Acronis, administration des NAS et des espaces de stockage réseau.</li>
+<li>Administration Active Directory et GPO, préparation et configuration des postes Windows.</li>
+<li>Participation à des migrations de serveurs, d'applications métiers et à des audits techniques et cybersécurité.</li>
+<li>Diagnostic des infrastructures LAN, Wi-Fi, VLAN, DNS et DHCP, et gestion des périphériques informatiques.</li>
+</ul>
+</article>
+<article class="exp">
+<h3>Technicienne Informatique • CMPR Bobigny</h3>
+<p class="date">2023 → 2024</p>
+<ul>
+<li>Assistance quotidienne aux utilisateurs et résolution des incidents informatiques.</li>
+<li>Administration Active Directory : gestion des comptes, groupes, droits d'accès et ressources réseau.</li>
+<li>Création et administration de stratégies de groupe GPO.</li>
+<li>Installation, configuration et déploiement de logiciels sur les postes Windows.</li>
+<li>Maintenance des équipements et diagnostic des incidents systèmes, réseaux et matériels.</li>
+<li>Participation à des projets de migration réseau et à la supervision des infrastructures.</li>
+</ul>
+</article>
+<article class="exp">
+<h3>Stage Systèmes &amp; Réseaux • KUVANGO IT SYSTEM</h3>
+<p class="date">2023</p>
+<ul>
+<li>Installation et administration de machines virtuelles VMware et Hyper-V.</li>
+<li>Configuration des infrastructures réseau, VLAN et segmentation des réseaux.</li>
+<li>Mise en place et analyse de règles de filtrage ACL et firewall.</li>
+<li>Configuration de connexions VPN IPsec.</li>
+<li>Supervision des équipements et application des principes de sécurisation des systèmes et réseaux.</li>
+</ul>
+</article>
+</div>
+</section>
+
+<section id="formation">
+<h2 class="title">education.txt</h2>
+<div class="card">
+<div class="formation-item">
+<h3>Bac+5 • Ingénierie Systèmes, Réseaux &amp; Cybersécurité</h3>
+<p>IEF2I • Vincennes</p>
+</div>
+<div class="formation-item">
+<h3>BTS SIO • Services Informatiques aux Organisations</h3>
+<p>Institut F2I</p>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<h2 class="title">contact --connect</h2>
+<div class="terminal">
+<p class="command"><span class="green">ounissa@cybersec:~$</span> <span class="blue">./contact.sh</span></p>
+<br>
+<p>Vous souhaitez échanger sur une opportunité professionnelle ou un projet informatique ? N'hésitez pas à me contacter.</p>
+<div class="contact-info">
+<p><span class="green">Localisation :</span> Île-de-France</p>
+<p><span class="green">Email :</span> <a href="mailto:nezla.ounissa@gmail.com">nezla.ounissa@gmail.com</a></p>
+</div>
+<div class="buttons">
+<a href="mailto:nezla.ounissa@gmail.com" class="btn">&gt; ENVOYER_EMAIL</a>
+<a href="https://www.malt.fr/profile/ounissanezla" target="_blank" rel="noopener noreferrer" class="btn">&gt; MALT</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<p><span>root@ounissa:~$</span> echo "Merci d'avoir visité mon portfolio !"</p>
+<p>© 2026 Ounissa Nezla • Systèmes • Réseaux • Cybersécurité</p>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+  const fx=document.getElementById("fx");
+  const sections=[...document.querySelectorAll("main section")];
+  const reduce=window.matchMedia("(prefers-reduced-motion: reduce)");
+  const navLinks=[...document.querySelectorAll('nav a[href^="#"]')];
+  let busy=false;
+
+  // Apparition au défilement
+  if(!reduce.matches && "IntersectionObserver" in window){
+    const obs=new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.classList.add("visible");
+          obs.unobserve(e.target);
+        }
+      });
+    },{threshold:.05,rootMargin:"0px 0px 80px 0px"});
+    sections.forEach(s=>{
+      if(s.getBoundingClientRect().top>innerHeight){
+        s.classList.add("reveal-ready");
+        obs.observe(s);
+      }
+    });
+  }
+
+  // 40 fragments irréguliers
+  function makeGlass(){
+    fx.replaceChildren();
+    const cols=8,rows=5;
+    for(let r=0;r<rows;r++){
+      for(let c=0;c<cols;c++){
+        const p=document.createElement("span");
+        p.className="piece";
+        p.style.left=(c*100/cols)+"%";
+        p.style.top=(r*100/rows)+"%";
+        p.style.width=(100/cols+.15)+"%";
+        p.style.height=(100/rows+.15)+"%";
+        p.style.clipPath="polygon(0 0,100% 0,85% 47%,100% 100%,0 100%,15% 53%)";
+        const x=(c-(cols-1)/2)*65+(Math.random()-.5)*120;
+        const y=(r-(rows-1)/2)*75+(Math.random()-.5)*120;
+        p.style.setProperty("--dx",x+"px");
+        p.style.setProperty("--dy",y+"px");
+        p.style.setProperty("--rot",((Math.random()-.5)*120)+"deg");
+        p.style.animationDelay=(Math.random()*.1)+"s";
+        fx.appendChild(p);
+      }
     }
+  }
 
-    to {
-        text-shadow:
-            0 0 15px #00ff88,
-            0 0 35px #00ff88,
-            0 0 55px #00ff8866;
+  function wait(ms){return new Promise(resolve=>setTimeout(resolve,ms));}
+
+  function jump(target,hash){
+    target.classList.add("visible");
+    target.scrollIntoView({behavior:"instant",block:"start"});
+    history.pushState(null,"",hash);
+    navLinks.forEach(a=>a.classList.toggle("active",a.getAttribute("href")===hash));
+  }
+
+  async function navigate(target,hash){
+    if(busy)return;
+    if(reduce.matches){jump(target,hash);return;}
+    busy=true;
+
+    const type=target.id==="projects"||target.id==="contact"?"shatter":
+               target.id==="experience"?"scan":"glitch";
+
+    try{
+      if(type==="shatter"){
+        makeGlass();
+        fx.className="on shatter-in";
+        await wait(700);
+        jump(target,hash);
+        fx.className="on shatter-out";
+        await wait(900);
+      }else{
+        fx.replaceChildren();
+        fx.className="on "+type+"-in";
+        await wait(530);
+        jump(target,hash);
+        fx.className="on "+type+"-out";
+        await wait(620);
+      }
+    }finally{
+      fx.className="";
+      fx.replaceChildren();
+      busy=false;
     }
-}
+  }
 
-/* Animation des cartes */
-.project {
-    transition:
-        transform .4s ease,
-        box-shadow .4s ease,
-        border-color .4s ease;
-}
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener("click",e=>{
+      const hash=a.getAttribute("href");
+      if(!hash||hash==="#")return;
+      const target=document.getElementById(hash.slice(1));
+      if(!target)return;
+      e.preventDefault();
+      navigate(target,hash);
+    });
+  });
 
-.project:hover {
-    transform: translateY(-10px) scale(1.02);
-    box-shadow: 0 0 30px #00ff8840;
-}
-
-/* Effet terminal */
-.title::after {
-    content: "_";
-    color: #00ff88;
-    animation: cursorBlink 1s steps(1) infinite;
-}
-
-@keyframes cursorBlink {
-    50% {
-        opacity: 0;
+  window.addEventListener("popstate",()=>{
+    const id=decodeURIComponent(location.hash.slice(1));
+    const target=document.getElementById(id);
+    if(target){
+      target.classList.add("visible");
+      target.scrollIntoView({behavior:"instant"});
     }
-}
-
-/* Transition de fragmentation */
-#page-transition {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    display: grid;
-    grid-template-columns: repeat(8, 1fr);
-    grid-template-rows: repeat(5, 1fr);
-    pointer-events: none;
-    visibility: hidden;
-}
-
-#page-transition.active {
-    visibility: visible;
-}
-
-#page-transition span {
-    background: #07111f;
-    border: 1px solid #00ff8822;
-    opacity: 0;
-    transform: scale(.3) rotate(15deg);
-}
-
-#page-transition.active span {
-    animation: fragmentIn .65s ease-in-out forwards;
-}
-
-#page-transition.exit span {
-    animation: fragmentOut .65s ease-in-out forwards;
-}
-
-@keyframes fragmentIn {
-    to {
-        opacity: 1;
-        transform: scale(1.08) rotate(0);
-    }
-}
-
-@keyframes fragmentOut {
-    from {
-        opacity: 1;
-        transform: scale(1.08) rotate(0);
-    }
-
-    to {
-        opacity: 0;
-        transform: scale(.2) rotate(-20deg);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    header h1,
-    .title::after {
-        animation: none !important;
-    }
-
-    section.reveal-ready {
-        opacity: 1;
-        transform: none;
-    }
-
-    #page-transition {
-        display: none;
-    }
-}
+  });
+});
+</script>
+</body>
+</html>
